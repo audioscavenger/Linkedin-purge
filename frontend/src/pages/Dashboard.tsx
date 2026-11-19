@@ -69,6 +69,7 @@ function formatDate(dateStr: string): string {
 
   if (!isNaN(d.getTime())) {
     const now = new Date();
+
     const diffMonths =
       (now.getFullYear() - d.getFullYear()) * 12 +
       (now.getMonth() - d.getMonth());
@@ -117,6 +118,7 @@ function mapReactionItem(item: EnvelopeItem, idx: number) {
   const headline = item?.headline ?? "—";
   const date = formatDate(item?.dateTime ?? item?.date);
   const post = extractPostExcerpt(item);
+
   const reactionType = escapeHtml(
     item?.state ?? item?.reactionType ?? item?.likeType ?? item?.type ?? "Like"
   );
@@ -136,6 +138,7 @@ export function Dashboard() {
   const [activeTab, setActiveTab] = useState<"comments" | "reactions">(
     "comments"
   );
+
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const [filters, setFilters] = useState<ColumnFilters>({});
   const [deepScan, setDeepScan] = useState(false);
@@ -175,6 +178,7 @@ export function Dashboard() {
   }, []);
 
   const commentRows = useMemo(() => comments.map(mapCommentItem), [comments]);
+
   const reactionRows = useMemo(
     () => reactions.map(mapReactionItem),
     [reactions]
@@ -329,6 +333,7 @@ export function Dashboard() {
       if (colKey === "reaction") {
         const reactionType = String(row.reaction ?? "Like");
         const lower = reactionType.toLowerCase();
+
         const flavor = [
           "like",
           "celebrate",
