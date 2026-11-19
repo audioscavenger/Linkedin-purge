@@ -1,0 +1,25 @@
+{
+  "name": "linkedin-purge-backend",
+  "version": "0.1.0",
+  "description": "Backend Express server scaffold for ticket #34 (integration/refactor branch).",
+  "private": true,
+  "type": "module",
+  "main": "src/server.ts",
+  "scripts": {
+    "start": "tsx watch src/server.ts",
+    "dev": "tsx src/server.ts",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.21",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.9.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.2"
+  }
+}
