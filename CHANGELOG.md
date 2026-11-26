@@ -8,6 +8,15 @@
 
 ## Released
 
+- [x] v0.7.0 - Full-stack split: Express backend + React/Vite/shadcn-ui frontend
+  - Backend: `backend/` directory with Express API on port 3333 serving `/api/*` and `/assets/*` endpoints (scan envelope, SSE progress stream, scan triggers, purge execute, graceful shutdown).
+  - Frontend: `frontend/` directory with React + Vite + TypeScript + Tailwind CSS + shadcn/ui (New York style, Zinc base, CSS variables). Zero custom CSS, zero inline styles, semantic theme tokens only.
+  - Dashboard UI migrated from `src/dashboard-page.mjs` to `frontend/src/pages/Dashboard.tsx` with single `AppShell` layout, reusable dashboard widgets (`StatCard`, `DataTable`, `ScanButton`, `ActivityLog`, `ReactionIcon`, `CommentEditor`), and hooks for API/SSE.
+  - `npm run dashboard` now starts both Express backend (3333) and Vite dev server (5173) concurrently with hot-reload, opens browser to `http://localhost:5173`; Vite proxies `/api` and `/assets` to backend.
+  - Removed deprecated `src/selection-page.mjs` and `src/server.mjs`; ADR-0003 retired with retirement notice.
+  - Frontend architecture rules documented in `CODING_STANDARDS.md` (Frontend section), `GLOSSARY.md` (Dashboard Page, AppShell, StatCard, DataTable, Dashboard Widget), `docs/agents/domain.md`.
+  - Frontend builds with zero TS/Tailwind errors; vitest + React Testing Library + jsdom tests for components.
+
 - [x] v0.6.2 - Dashboard scan cap, DOM probe playbook, and shutdown cleanup
   - The Dashboard `Limit` control now caps a scan: `scan` reads `--limit` through `resolveRunOptions` and the Activity Loader caps the first render and the deep walk, trimming an overshooting batch to the exact count. A cap that is reached ends the run complete rather than incomplete. The dashboard's default is 0 (no cap), and `0` no longer collapses to 50. The server log reports the limit it was sent.
   - README now describes the dashboard as the review-first flow and the scan envelope as the CLI output. The old text claimed a scan opens a selection page, which the CLI no longer does.
