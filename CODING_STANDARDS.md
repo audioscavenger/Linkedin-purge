@@ -6,8 +6,8 @@ This repo uses a **small-surface / deep-implementation** module philosophy (from
 
 ## Module Depth Target
 
-- **Target**: ~100 lines per module (exceed only when the module genuinely owns a single concept end-to-end).
-- **Signal**: When a module crosses ~150 lines, ask: can it be split without losing the depth property, or does it truly concentrate complexity?
+- **Target**: ~150 lines max per module (exceed only when the module genuinely owns a single concept end-to-end).
+- **Signal**: When a module crosses ~500 lines, ask: can it be split without losing the depth property, or does it truly concentrate complexity?
 
 ## Seams & Adapter Discipline
 
@@ -27,9 +27,9 @@ This repo uses a **small-surface / deep-implementation** module philosophy (from
 - Tests may use in-memory adapters (no browser/FS/TTY required) to stay fast and deterministic.
 - Before merging, `npm run test` must pass; `npm run check` passes (basic syntax/type check).
 
-## When to Exceed the 100-Line Target
+## When to Exceed the 500-Line Max
 
-A module may legitimately exceed 100 lines when:
+A module may legitimately exceed 500 lines when:
 - It owns a complete lifecycle end-to-end (e.g., `PurgeRunner` with its four adapters).
 - The complexity truly concentrates — deleting it would require rewriting dependent code.
 - No reasonable split preserves the depth property.

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useState, useMemo, useEffect } from "react";
 import { useApi, useSSE, useScan, usePurge, useShutdown } from "@/hooks/useApi";
-import { getJson } from "@/lib/api";
+import { getJson, postJson } from "@/lib/api";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { ScanButton } from "@/components/dashboard/ScanButton";
 import { ActivityLog } from "@/components/dashboard/ActivityLog";
@@ -10,7 +10,7 @@ import { TopHeader } from "@/components/layout/TopHeader";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { AppShell } from "@/components/layout/AppShell";
 import { CommentEditor } from "@/components/dashboard/CommentEditor";
-import type { ColumnFilters } from "@/components/dashboard/DataTable";
+import type { ColumnFilters, TableRow } from "@/components/dashboard/DataTable";
 
 interface EnvelopeItem {
   key?: string;
@@ -50,11 +50,11 @@ const REACTION_COLUMNS = [
 
 function escapeHtml(value: string): string {
   return String(value)
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, "")
-    .replace(/'/g, "");
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function formatDate(dateStr: string): string {
@@ -140,6 +140,7 @@ export function Dashboard() {
   );
 
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
+  const [expandPosts, setExpandPosts] = useState(false);
   const [filters, setFilters] = useState<ColumnFilters>({});
   const [deepScan, setDeepScan] = useState(false);
   const [limit, setLimit] = useState(0);
@@ -210,7 +211,7 @@ export function Dashboard() {
   };
 
   const handleCancelScan = async (type: "comments" | "reactions") => {
-    await fetch("/api/scan/cancel", { method: "POST" });
+    await postJson("/api/scan/cancel", {});
 
     if (type === "comments") setCommentsScanning(false);
     else setReactionsScanning(false);

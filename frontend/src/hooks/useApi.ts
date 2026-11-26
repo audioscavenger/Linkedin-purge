@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getJson, postJson } from "@/lib/api";
+import { fetchClient, getJson, postJson } from "@/lib/api";
 
 /**
  * useApi - fetch a JSON endpoint once on mount / path change.
@@ -13,7 +13,7 @@ export function useApi<T>(path: string, init?: RequestInit) {
 
   useEffect(() => {
     let cancelled = false;
-    let controller: AbortController | null = null;
+    const controller = new AbortController();
 
     const run = async () => {
       setLoading(true);
@@ -21,12 +21,11 @@ export function useApi<T>(path: string, init?: RequestInit) {
 
       try {
         if (init?.method && init.method !== "GET") {
-          const res = await fetch(path, {
+          const res = await fetchClient(path, {
             ...init,
-            signal: controller?.signal ?? undefined,
+            signal: controller.signal,
           });
 
-          if (!res.ok) throw new Error(`API ${res.status} ${res.statusText}`);
           // SAFETY: the caller asserts T; useApi trusts the endpoint's JSON shape.
           const result = (await res.json()) as T;
 
@@ -34,7 +33,7 @@ export function useApi<T>(path: string, init?: RequestInit) {
         } else {
           const result = await getJson<T>(path, {
             ...init,
-            signal: controller?.signal ?? undefined,
+            signal: controller.signal,
           });
 
           if (!cancelled) setData(result);
@@ -50,7 +49,7 @@ export function useApi<T>(path: string, init?: RequestInit) {
 
     return () => {
       cancelled = true;
-      controller?.abort();
+      controller.abort();
     };
   }, [path, JSON.stringify(init)]);
 

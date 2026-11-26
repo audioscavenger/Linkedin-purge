@@ -1,7 +1,10 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
+  test: {
+    environment: "jsdom",
+  },
   plugins: [react()],
   base: "/",
   build: {
@@ -14,7 +17,7 @@ export default defineConfig({
     },
   },
   server: {
-    port: 10000,
+    port: 5173,
     proxy: {
       "/api": {
         target: "http://localhost:3333",
